@@ -5,10 +5,11 @@ from dotenv import load_dotenv
 load_dotenv()
 key=os.environ['OPENAQ_API_KEY']
 client = OpenAQ(api_key=key)
+import time
 
 # FIXME: define min_lon, min_lat, max_lon, max_lat
-min_lat, min_lon = 36.47613173832192, -120.16972212005983
-max_lat, max_lon = 37.03491185564416, -119.41090938663771
+min_lat, min_lon = 38.19292206355076, -121.84108229071622
+max_lat, max_lon = 38.976211633282404, -120.79699424782184
 
 def get_sensors():
 	result = client.locations.list(bbox=(min_lon, min_lat, max_lon, max_lat),parameters_id=2) # filter for PM2.5 availability
@@ -47,13 +48,13 @@ def get_measurements(sensors):
 				df['lat'] = sensor['lat']
 				data.append(df)
 				page_num += 1
-		
+			time.sleep(2)
 
 	data = pd.concat(data)
 
 	return data
 
-def main():
+def query():
 	sensors = get_sensors()
 
 	results = get_measurements(sensors)
